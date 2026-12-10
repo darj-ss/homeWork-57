@@ -1,8 +1,13 @@
+import UserItem from "./UserItem.tsx";
+
 const Users = () => {
     return (
-        <div>
-
-        </div>
+        <>
+            <h4 className="mb-3">Users</h4>
+            <UserItem/>
+            <UserItem/>
+            <UserItem/>
+        </>
     );
 };
 
