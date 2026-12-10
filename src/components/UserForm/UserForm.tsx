@@ -1,4 +1,18 @@
-const UserForm = () => {
+import { useState } from "react";
+
+import type { User, UserMutation } from "../../interfaces.ts";
+
+interface Props {
+    onSubmit: (user: User) => void;
+}
+const UserForm = ({ onSubmit }: Props) => {
+    const [user, setUser] = useState<UserMutation>({
+        name: "",
+        email: "",
+        isActive: "",
+        role: "",
+    });
+
     return (
         <form>
             <h4>Add new User</h4>
@@ -7,7 +21,7 @@ const UserForm = () => {
                 <input type="text"
                        id="name"
                        name="name"
-                       className="form-control" />
+                       className="form-control" value={ user.name }/>
             </div>
             <div className="form-group mb-4">
                 <label htmlFor="name" className="mb-2">Email</label>
@@ -31,6 +45,10 @@ const UserForm = () => {
                     <option value="admin">Admin</option>
                 </select>
             </div>
+            <button type="submit"
+                    className="btn btn-primary">
+                Create user
+            </button>
         </form>
     );
 };
