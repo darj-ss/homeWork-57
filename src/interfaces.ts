@@ -1,14 +1,16 @@
+export type UserRole = 'user' | 'editor' | 'admin';
+
 export interface User {
     id: string;
     name: string;
     email: string;
     isActive: boolean;
-    role: string;
+    role: UserRole;
 }
 
 export interface UserMutation {
     name: string;
     email: string;
-    isActive: string;
+    isActive: boolean;
     role: string;
 }
